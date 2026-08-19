@@ -17,7 +17,7 @@ import csv
 
 __author__    = 'Nsfr750 <nsfr750@yandex.com>'
 __copyright__ = '© Copyright 2024-2026 Nsfr750 - All rights reserved.'
-__version__   = '1.2.0'
+__version__   = '1.2.1'
 __abs_path__  = os.path.abspath(sys.argv[0])
 __program__   = os.path.basename(__abs_path__)
 

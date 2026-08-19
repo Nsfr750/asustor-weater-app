@@ -64,7 +64,7 @@ License: GPLv3
 
 ### Language Change
 
-The app supports Italian  and English :
+The app supports Italian and English:
 
 1. Use the language selector in the navigation menu
 2. The chosen language is saved automatically
@@ -77,6 +77,21 @@ The app requires no configuration. On first launch:
 1. Enter the desired city name
 2. Click on "Search"
 3. The city is saved automatically for future access
+
+### ADM Desktop Icon
+
+The app attempts to create desktop icons for ADM integration, but due to ADM system limitations, the icon may not appear automatically. After installation:
+
+- Icon file: `/usr/local/AppCentral/desktop/weather-app.png`
+- Symlink: `/home/admin/Desktop/weather-app.png` (if exists)
+- ADM path: `/usr/local/AppCentral/ADM/desktop/weather-app.png` (if exists)
+
+**Note**: The icon integration with ADM desktop is limited by the ASUSTOR system architecture. The app works perfectly via web browser at `http://your-nas-ip:8000`.
+
+**Alternative access methods**:
+1. **Direct URL**: Always access via `http://your-nas-ip:8000`
+2. **Browser bookmark**: Add the app URL to your browser bookmarks
+3. **NAS Dashboard**: Some NAS models allow adding custom shortcuts to the dashboard
 
 ## Statistics and Charts
 
@@ -151,12 +166,14 @@ Use the official ASUSTOR tool to create the package:
    cd asustor-weather-app
    ```
 
-2. Update the version in `CONTROL/apkg-version` and `data/version.py`
+2. Update the version in `CONTROL/apkg-version`, `data/version.py`, and `apkg-tools.py`
 
 3. Run the ASUSTOR tool:
 
    ```bash
-   python apkg-tools_py3.py create . --destination .
+   python apkg-tools.py build-weather
+   # or on Windows:
+   py .\apkg-tools.py build-weather
    ```
 
 4. At the end you will find the file `weather-app_{version}_any.apk` in the main directory.
@@ -216,6 +233,18 @@ The generated `.apk` file contains:
 - Try with another city (some names may have variants)
 
 ## Changelog
+
+### v1.2.1 (2026-08-19)
+
+- **Critical fix**: Resolved segmentation fault during installation by simplifying config.json structure
+- Fixed app startup issues by adding automatic Python dependency installation
+- Improved start-stop.sh script with proper logging and error handling
+- Enhanced post-install.sh with automatic pip dependency management
+- Added desktop entry file creation for ADM integration
+- Added multiple icon copy paths for better ADM compatibility
+- Added type hints and documentation to apkg-tools.py
+- Simplified configuration to avoid app-upload.cgi crashes
+- Updated post-uninstall.sh for proper cleanup
 
 ### v1.2.0 (2026-05-17)
 

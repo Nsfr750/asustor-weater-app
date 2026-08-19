@@ -5,6 +5,30 @@ All significant changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/lang/it/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-08-19
+
+### Fixed
+
+- **Critical**: Resolved segmentation fault during installation by simplifying config.json structure
+- Fixed app startup issues by adding automatic Python dependency installation
+- Improved start-stop.sh script with proper logging and error handling
+- Removed problematic external library dependencies from scripts
+
+### Added
+
+- Automatic pip dependency installation during post-install
+- Enhanced logging system for debugging startup issues
+- Desktop entry file creation for ADM integration
+- Multiple icon copy paths for better ADM compatibility
+- Type hints and documentation to apkg-tools.py
+
+### Changed
+
+- Simplified config.json to avoid app-upload.cgi crashes
+- Improved post-install.sh with dependency management
+- Enhanced start-stop.sh with detailed error messages
+- Updated post-uninstall.sh for proper cleanup
+
 ## [1.2.0] - 2026-05-17
 
 ### Added

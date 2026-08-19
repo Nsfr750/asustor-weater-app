@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.2.1] - 2026-08-19
+
+### Fixed - 2026-08-19
+
+- Critical: Resolved segmentation fault during installation by simplifying config.json structure
+- Fixed app startup issues by adding automatic Python dependency installation
+- Improved start-stop.sh script with proper logging and error handling
+- Removed problematic external library dependencies from scripts
+
+### Added - 2026-08-19
+
+- Automatic pip dependency installation during post-install
+- Enhanced logging system for debugging startup issues
+- Desktop entry file creation for ADM integration
+- Multiple icon copy paths for better ADM compatibility
+- Type hints and documentation to apkg-tools.py
+
+### Changed - 2026-08-19
+
+- Simplified config.json to avoid app-upload.cgi crashes
+- Improved post-install.sh with dependency management
+- Enhanced start-stop.sh with detailed error messages
+- Updated post-uninstall.sh for proper cleanup
+
 ## [1.2.0] - 2026-05-17
 
 ### Added - 2026-05-17

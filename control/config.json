@@ -2,7 +2,7 @@
   "general": {
     "package": "weather-app",
     "name": "WeatherApp",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "depends": "",
     "conflicts": "",
     "developer": "Nsfr750 - Tuxxle",
@@ -11,45 +11,6 @@
     "website": "https://www.tuxxle.org",
     "architecture": "any",
     "firmware": "2.0.0"
-  },
-  "adm-desktop": {
-    "app": {
-      "name": "WeatherApp",
-      "title": {
-        "en": "Weather App",
-        "it": "App Meteo"
-      },
-      "description": {
-        "en": "Weather application for ASUSTOR NAS - Display weather conditions and forecasts",
-        "it": "Applicazione meteo per ASUSTOR NAS - Visualizza condizioni meteo e previsioni"
-      },
-      "icon": "icon.png",
-      "icon-enable": "icon-enable.png",
-      "icon-disable": "icon-disable.png",
-      "version": "1.2.0"
-    },
-    "privilege": {
-      "accessible": "admin"
-    }
-  },
-  "register": {
-    "boot-priority": {
-      "start-order": 80,
-      "stop-order": 20
-    },
-    "port": [
-      {
-        "protocol": "tcp",
-        "port": 8000,
-        "description": "Weather App Web Interface"
-      }
-    ],
-    "prerequisites": {
-      "enable-service": [],
-      "restart-service": []
-    },
-    "share-folder": [],
-    "symbolic-link": []
   },
   "prerequisites": {
     "port": 8000,
