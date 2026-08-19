@@ -17,11 +17,19 @@ import csv
 
 __author__    = 'Nsfr750 <nsfr750@yandex.com>'
 __copyright__ = '© Copyright 2024-2026 Nsfr750 - All rights reserved.'
-__version__   = '1.0.0'
+__version__   = '1.2.0'
 __abs_path__  = os.path.abspath(sys.argv[0])
 __program__   = os.path.basename(__abs_path__)
 
-def find_developer(app):
+def find_developer(app: str) -> str:
+	"""Find developer name from CSV mapping or use default.
+	
+	Args:
+		app: Application package name
+		
+	Returns:
+		Developer name, defaults to 'Tuxxle' for weather-app
+	"""
 	developer = None
 
 	if os.path.exists('apkg-developer-mapping.csv'):
@@ -29,7 +37,7 @@ def find_developer(app):
 			for row in csv.reader(f):
 				if row[0] == app:
 					developer = row[1]
-					break;
+					break
 
 	# Default to Tuxxle for Weather App
 	if app == 'weather-app':
@@ -38,17 +46,29 @@ def find_developer(app):
 	return developer
 
 class Chdir:
-	def __init__(self, newPath):
+	"""Context manager for changing working directory."""
+	
+	def __init__(self, newPath: str):
+		"""Initialize with new path.
+		
+		Args:
+			newPath: Path to change to
+		"""
 		self.newPath = newPath
 
-	def __enter__(self):
+	def __enter__(self) -> 'Chdir':
+		"""Change to new directory and save current path."""
 		self.savedPath = os.getcwd()
 		os.chdir(self.newPath)
+		return self
 
 	def __exit__(self, etype, value, traceback):
+		"""Restore original directory."""
 		os.chdir(self.savedPath)
 
 class Apkg:
+	"""ASUSTOR APK package manager for creating and extracting packages."""
+	
 	mask = 18
 	os.umask(mask)
 
@@ -94,21 +114,33 @@ class Apkg:
 		'perms' : 770
 	}
 
-	def __init__(self):
+	def __init__(self) -> None:
+		"""Initialize APK manager with process-specific settings."""
 		self.pid = os.getpid()
 		self.cwd = os.getcwd()
 		self.pkg_tmp_dir = self.tmp_dir + '/APKG.' + str(self.pid)
 
-	def __del__(self):
+	def __del__(self) -> None:
+		"""Cleanup when object is destroyed."""
 		pass
 
-	def pkg_misc_check(self):
+	def pkg_misc_check(self) -> None:
+		"""Check package miscellaneous settings (placeholder)."""
 		pass
 
-	def compress_pkg(self):
+	def compress_pkg(self) -> None:
+		"""Compress package (placeholder)."""
 		pass
 
-	def __check_apk_format(self, apk_file):
+	def __check_apk_format(self, apk_file: str) -> bool:
+		"""Check if file is a valid APK package.
+		
+		Args:
+			apk_file: Path to APK file to check
+			
+		Returns:
+			True if valid APK format, False otherwise
+		"""
 		file_list = []
 
 		# check apk file format
@@ -133,21 +165,48 @@ class Apkg:
 		return result
 
 	# return True for files we want to exclude
-	def __filter_files(self, file: tarfile.TarInfo):
+	def __filter_files(self, file: tarfile.TarInfo) -> tarfile.TarInfo:
+		"""Filter out CONTROL folder from data archive.
+		
+		Args:
+			file: TarInfo object for file being archived
+			
+		Returns:
+			None if file should be excluded, otherwise file object
+		"""
 		if 'CONTROL' in file.name:
 			return None
 		return file
 
-	def __zip_archive(self, apk_file, file_list):
+	def __zip_archive(self, apk_file: str, file_list: list) -> None:
+		"""Create ZIP archive from file list.
+		
+		Args:
+			apk_file: Output ZIP file path
+			file_list: List of files to include in archive
+		"""
 		with zipfile.ZipFile(apk_file, 'w') as apk_zip:
 			for one_file in file_list:
 				apk_zip.write(one_file)
 
-	def __zip_extract(self, apk_file, member, path):
+	def __zip_extract(self, apk_file: str, member: str, path: str) -> None:
+		"""Extract specific member from ZIP archive.
+		
+		Args:
+			apk_file: ZIP file path
+			member: Name of file to extract
+			path: Destination directory
+		"""
 		with zipfile.ZipFile(apk_file, 'r') as apk_zip:
 			apk_zip.extract(member, path)
 
-	def __tar_archive(self, tar_file, path):
+	def __tar_archive(self, tar_file: str, path: str) -> None:
+		"""Create tar.gz archive of directory.
+		
+		Args:
+			tar_file: Output tar.gz file path
+			path: Directory to archive
+		"""
 		# create a tar archive of directory
 		with tarfile.open(tar_file, 'w:gz') as tar:
 			if os.path.basename(tar_file) == self.apk_file_contents['data']:
@@ -155,26 +214,65 @@ class Apkg:
 			else:
 				tar.add(path)
 
-	def __tar_extract(self, tar_file, path):
+	def __tar_extract(self, tar_file: str, path: str) -> None:
+		"""Extract tar.gz archive to directory.
+		
+		Args:
+			tar_file: tar.gz file path
+			path: Destination directory
+		"""
 		with tarfile.open(tar_file, 'r:gz') as tar:
 			tar.extractall(path)
 
-	def __get_apkg_version(self, version_file):
+	def __get_apkg_version(self, version_file: str) -> str:
+		"""Read APK version from version file.
+		
+		Args:
+			version_file: Path to version file
+			
+		Returns:
+			Version string
+		"""
 		with open(version_file) as f:
 			version = f.read().rstrip()
 		return version
 
-	def __get_app_info_v1(self, control_dir):
+	def __get_app_info_v1(self, control_dir: str) -> dict:
+		"""Get app info from v1 config format.
+		
+		Args:
+			control_dir: Control directory path
+			
+		Returns:
+			App configuration dictionary
+		"""
 		with open(control_dir + '/' + self.apk_control_files['pkg-config']) as data_file:
 			data = json.load(data_file)
 		return data
 
-	def __get_app_info_v2(self, control_dir):
+	def __get_app_info_v2(self, control_dir: str) -> dict:
+		"""Get app info from v2 config format.
+		
+		Args:
+			control_dir: Control directory path
+			
+		Returns:
+			App configuration dictionary
+		"""
 		with open(control_dir + '/' + self.apk_control_files['pkg-config']) as data_file:
 			data = json.load(data_file)
 		return data
 
-	def __get_app_info(self, control_dir, apkg_version):
+	def __get_app_info(self, control_dir: str, apkg_version: str) -> dict:
+		"""Get app info based on APK version.
+		
+		Args:
+			control_dir: Control directory path
+			apkg_version: APK version string (1.0, 2.0, 2.1)
+			
+		Returns:
+			App configuration dictionary or None if unsupported version
+		"""
 		if apkg_version == '1.0':
 			return self.__get_app_info_v1(control_dir)
 		elif apkg_version == '2.0' or apkg_version == '2.1':
@@ -182,7 +280,15 @@ class Apkg:
 		else:
 			return None
 
-	def __check_app_layout(self, app_dir):
+	def __check_app_layout(self, app_dir: str) -> bool:
+		"""Check if app directory has valid layout.
+		
+		Args:
+			app_dir: Application directory path
+			
+		Returns:
+			True if layout is valid, False otherwise
+		"""
 		control_dir = app_dir + '/' + self.apk_special_folders['control']
 
 		if not os.path.isdir(control_dir):
@@ -202,7 +308,15 @@ class Apkg:
 
 		return True
 
-	def __check_app_info_fields(self, app_info):
+	def __check_app_info_fields(self, app_info: dict) -> bool:
+		"""Check if app info has all required fields.
+		
+		Args:
+			app_info: App configuration dictionary
+			
+		Returns:
+			True if all required fields are present and non-empty
+		"""
 		require_fields = ['package', 'version', 'architecture', 'firmware']
 
 		for field in require_fields:
@@ -216,14 +330,40 @@ class Apkg:
 
 		return True
 
-	def __filter_special_chars(self, string, pattern):
+	def __filter_special_chars(self, string: str, pattern: str) -> str:
+		"""Remove special characters from string using regex pattern.
+		
+		Args:
+			string: Input string
+			pattern: Regex pattern for characters to remove
+			
+		Returns:
+			String with special characters removed
+		"""
 		filter_string = re.sub(pattern, '', string)
 		return filter_string
 
-	def __check_app_package_name(self, package):
+	def __check_app_package_name(self, package: str) -> bool:
+		"""Check if package name contains only valid characters.
+		
+		Args:
+			package: Package name to validate
+			
+		Returns:
+			True if package name is valid, False otherwise
+		"""
 		return True if self.__filter_special_chars(package, '[a-zA-Z0-9.+-]') == '' else False
 
-	def create(self, folder, dest_dir=None):
+	def create(self, folder: str, dest_dir: str = None) -> str:
+		"""Create APK package from application folder.
+		
+		Args:
+			folder: Application directory containing CONTROL/ and data/
+			dest_dir: Destination directory for APK file (default: current directory)
+			
+		Returns:
+			Path to created APK file, or -1 on error
+		"""
 		# check folder does exist
 		app_dir = os.path.abspath(folder)
 		if not os.path.isdir(app_dir):
@@ -313,7 +453,16 @@ class Apkg:
 
 		return apk_file
 
-	def extract(self, package, dest_dir=None):
+	def extract(self, package: str, dest_dir: str = None) -> str:
+		"""Extract APK package to directory.
+		
+		Args:
+			package: Path to APK file to extract
+			dest_dir: Destination directory (default: current directory)
+			
+		Returns:
+			Path to extracted directory, or -1 on error
+		"""
 		# check file does exist
 		apk_file = os.path.abspath(package)
 		if not os.path.isfile(apk_file):
@@ -374,7 +523,15 @@ class Apkg:
 			shutil.move(tmp_dir, app_dir)
 			return app_dir
 
-	def convert(self, package):
+	def convert(self, package: str) -> str:
+		"""Convert package format to version 2.0.
+		
+		Args:
+			package: Path to APK file to convert
+			
+		Returns:
+			Path to converted APK file, or -1 on error
+		"""
 		app_dir = self.extract(package, dest_dir='/tmp')
 
 		if app_dir == -1:
@@ -529,7 +686,15 @@ class Apkg:
 
 		print ('Convert success: %s' % (apk_file))
 
-	def upload(self, package):
+	def upload(self, package: str) -> int:
+		"""Upload package to file server (not implemented).
+		
+		Args:
+			package: Path to APK file to upload
+			
+		Returns:
+			-1 as function is not supported
+		"""
 		# check file is exist
 		abs_path = os.path.abspath(package)
 		if not os.path.isfile(abs_path):
@@ -537,21 +702,23 @@ class Apkg:
 			return -1
 
 		print ('function not support: %s' % ('upload'))
+		return -1
 
 # main
 if __name__ == "__main__":
+	"""Main entry point for APK tools command-line interface."""
 	# create the top-level parser
 	parser = argparse.ArgumentParser(description='Weather App for ASUSTOR NAS.')
 
 	subparsers = parser.add_subparsers(dest='command', help='arguments')
 
-	# create the parser for the "create" commad
+	# create the parser for the "create" command
 	parser_create = subparsers.add_parser('create', help='<folder> [--destination <folder>] create package')
 	parser_create.add_argument('folder', help='select a package layout folder to pack')
 	parser_create.add_argument('--destination', help='create apk in destination folder')
 	parser_create.set_defaults(command='create')
 
-	# create the parser for the "extract" commad
+	# create the parser for the "extract" command
 	parser_extract = subparsers.add_parser('extract', help='<package> [--destination <folder>] extract package')
 	parser_extract.add_argument('package', help='select a package to extract')
 	parser_extract.add_argument('--destination', help='extract apk to destination folder')
@@ -561,16 +728,6 @@ if __name__ == "__main__":
 	parser_build = subparsers.add_parser('build-weather', help='build Weather App package')
 	parser_build.add_argument('--destination', help='create apk in destination folder', default='.')
 	parser_build.set_defaults(command='build-weather')
-
-	# create the parser for the "convert" commad
-#	parser_convert = subparsers.add_parser('convert', help='convert package format to 2.0')
-#	parser_convert.add_argument('package', help='select a package to convert')
-#	parser_convert.set_defaults(command='convert')
-
-	# create the parser for the "upload" commad
-#	parser_upload = subparsers.add_parser('upload', help='upload package to file server')
-#	parser_upload.add_argument('package', help='select a package to upload')
-#	parser_upload.set_defaults(command='upload')
 
 	# parsing arguments
 	args = parser.parse_args()
@@ -586,9 +743,3 @@ if __name__ == "__main__":
 
 	elif args.command == 'build-weather':
 		apkg.create('.', args.destination)
-
-#	elif args.command == 'convert':
-#		apkg.convert(args.package)
-
-#	elif args.command == 'upload':
-#		apkg.upload(args.package)
