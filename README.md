@@ -80,19 +80,13 @@ The app requires no configuration. On first launch:
 
 ### ADM Desktop Icon
 
-The app attempts to create desktop icons for ADM integration, but due to ADM system limitations, the icon may not appear automatically. After installation:
+The app icon appears automatically on the ADM desktop after installation. This is handled natively by the `adm-desktop` section in `CONTROL/config.json`, which registers the app as a custom web application on port 8000:
 
-- Icon file: `/usr/local/AppCentral/desktop/weather-app.png`
-- Symlink: `/home/admin/Desktop/weather-app.png` (if exists)
-- ADM path: `/usr/local/AppCentral/ADM/desktop/weather-app.png` (if exists)
+- `CONTROL/icon.png`: 90x90 PNG icon (required format for manual installs)
+- `CONTROL/icon-enable.png` / `icon-disable.png`: icons for the enabled/disabled states
+- Clicking the desktop icon opens the app at `http://your-nas-ip:8000`
 
-**Note**: The icon integration with ADM desktop is limited by the ASUSTOR system architecture. The app works perfectly via web browser at `http://your-nas-ip:8000`.
-
-**Alternative access methods**:
-
-1. **Direct URL**: Always access via `http://your-nas-ip:8000`
-2. **Browser bookmark**: Add the app URL to your browser bookmarks
-3. **NAS Dashboard**: Some NAS models allow adding custom shortcuts to the dashboard
+If the icon does not appear immediately, refresh the ADM desktop or log out and back in.
 
 ## Statistics and Charts
 
@@ -237,10 +231,16 @@ The generated `.apk` file contains:
 
 ### v1.2.2 (2027-01-01)
 
+- **Fix ADM desktop icon**: `adm-desktop` section added to `config.json` - the icon now appears automatically after installation
+- Removed manual icon copy hacks from `post-install.sh` / `post-uninstall.sh`
+- **Fix statistics**: daily weather data was never saved - the stats page is now populated on every search
+- Daily summary saved with real aggregates (temperature, humidity, pressure, wind)
+- Case-insensitive city matching in statistics queries
 - **Dynamic copyright year**: footer automatically displays the current year
 - Centralized copyright string in `version.py` (`__copyright__`), injected into all templates via Flask context processor
 - `__copyright__` in `version.py` and `apkg-tools.py` computed dynamically with `datetime.now().year`
 - Copyright headers updated to 2024-2027
+- APK package cleanup: `.git`, `__pycache__`, `*.apk` files excluded from archive (size reduced to ~91 KB)
 
 ### v1.2.1 (2026-08-19)
 

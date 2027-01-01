@@ -2,17 +2,29 @@
 
 ## [1.2.2] - 2027-01-01
 
+### Fixed - 2027-01-01
+
+- Statistics were never saved: daily_weather table stayed empty because save_daily_weather() was never called
+- Daily weather summary now saved on every forecast request (one row per city+date)
+- Case-insensitive city matching in statistics queries (COLLATE NOCASE) - "roma" now matches "Roma"
+- ADM desktop icon now appears automatically: added adm-desktop section in config.json (custom web app on port 8000)
+
 ### Added - 2027-01-01
 
 - Dynamic copyright year in the footer (automatically shows the current year)
 - Flask context processor injecting the copyright string into all templates
 - Centralized copyright string in version.py (__copyright__)
+- Daily aggregates from Open-Meteo: temperature_2m_mean, pressure_msl_mean, wind_speed_10m_mean
 
 ### Changed - 2027-01-01
 
 - Footer in index.html and stats.html now renders the copyright string from version.py
 - __copyright__ in version.py and apkg-tools.py computed dynamically with datetime.now().year
 - Copyright headers updated to 2024-2027
+- apkg-tools.py: package filter now excludes .git, .github, __pycache__, *.apk, *.pyc from data archive (APK size reduced from ~1.5 MB to ~91 KB)
+- post-install.sh: removed manual icon copy hacks - ADM creates the desktop icon natively via config.json
+- post-uninstall.sh: removed obsolete desktop icon cleanup
+- config.json: added register.port for port 8000 registration
 
 ## [1.2.1] - 2026-08-19
 

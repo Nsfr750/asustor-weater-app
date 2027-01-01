@@ -86,8 +86,9 @@ def get_forecast_data(lat, lon):
     params = {
         "latitude": lat,
         "longitude": lon,
-        "daily": ["weather_code", "temperature_2m_max", "temperature_2m_min", 
-                  "relative_humidity_2m_mean", "wind_speed_10m_max"],
+        "daily": ["weather_code", "temperature_2m_max", "temperature_2m_min",
+                  "temperature_2m_mean", "relative_humidity_2m_mean", "pressure_msl_mean",
+                  "wind_speed_10m_max", "wind_speed_10m_mean"],
         "timezone": "auto",
         "forecast_days": 6
     }
@@ -246,8 +247,11 @@ def api_forecast():
     weather_codes = daily.get("weather_code", [])
     temp_max = daily.get("temperature_2m_max", [])
     temp_min = daily.get("temperature_2m_min", [])
+    temp_mean = daily.get("temperature_2m_mean", [])
     humidity = daily.get("relative_humidity_2m_mean", [])
+    pressure = daily.get("pressure_msl_mean", [])
     wind_speed = daily.get("wind_speed_10m_max", [])
+    wind_mean = daily.get("wind_speed_10m_mean", [])
     
     # Build forecast list (skip today, get next 5 days)
     for i in range(1, min(6, len(dates))):
@@ -266,6 +270,24 @@ def api_forecast():
             "wind_speed": wind_speed[i] if i < len(wind_speed) else 0
         })
     
+    # Save today's daily summary to database (one row per city+date)
+    if dates:
+        weather_code_today = weather_codes[0] if weather_codes else None
+        db.save_daily_weather({
+            "city": coords["name"],
+            "country": coords["country"],
+            "date": dates[0],
+            "temperature_max": temp_max[0] if temp_max else None,
+            "temperature_min": temp_min[0] if temp_min else None,
+            "temperature_avg": temp_mean[0] if temp_mean else None,
+            "humidity_avg": humidity[0] if humidity else None,
+            "pressure_avg": pressure[0] if pressure else None,
+            "wind_speed_max": wind_speed[0] if wind_speed else None,
+            "wind_speed_avg": wind_mean[0] if wind_mean else None,
+            "weather_code": weather_code_today,
+            "weather_description": get_weather_description(weather_code_today) if weather_code_today is not None else None
+        })
+
     return jsonify({
         "city": coords["name"],
         "country": coords["country"],

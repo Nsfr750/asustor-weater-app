@@ -158,8 +158,8 @@ class WeatherDatabase:
         date_from = (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%d")
         
         cursor.execute("""
-            SELECT * FROM daily_weather 
-            WHERE city = ? AND date >= ?
+            SELECT * FROM daily_weather
+            WHERE city = ? COLLATE NOCASE AND date >= ?
             ORDER BY date ASC
         """, (city, date_from))
         
@@ -176,8 +176,8 @@ class WeatherDatabase:
         time_from = datetime.now() - timedelta(hours=hours)
         
         cursor.execute("""
-            SELECT * FROM hourly_weather 
-            WHERE city = ? AND timestamp >= ?
+            SELECT * FROM hourly_weather
+            WHERE city = ? COLLATE NOCASE AND timestamp >= ?
             ORDER BY timestamp ASC
         """, (city, time_from))
         
@@ -199,8 +199,8 @@ class WeatherDatabase:
                 MAX(temperature_max) as max_temp,
                 MIN(temperature_min) as min_temp,
                 COUNT(*) as days_count
-            FROM daily_weather 
-            WHERE city = ? AND date >= ?
+            FROM daily_weather
+            WHERE city = ? COLLATE NOCASE AND date >= ?
         """, (city, date_from))
         
         row = cursor.fetchone()
