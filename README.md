@@ -2,7 +2,7 @@
 
 Weather application for ASUSTOR NAS Lockerstor 6604T (and other compatible models). Displays current weather conditions and 5-day forecasts.
 
-© Copyright 2024-2026 Nsfr750 - All rights reserved.
+© Copyright 2024-2027 Nsfr750 - All rights reserved.
 License: GPLv3
 
 ## 📋 Features
@@ -234,6 +234,13 @@ The generated `.apk` file contains:
 
 ## Changelog
 
+### v1.2.2 (2027-01-01)
+
+- **Dynamic copyright year**: footer automatically displays the current year
+- Centralized copyright string in `version.py` (`__copyright__`), injected into all templates via Flask context processor
+- `__copyright__` in `version.py` and `apkg-tools.py` computed dynamically with `datetime.now().year`
+- Copyright headers updated to 2024-2027
+
 ### v1.2.1 (2026-08-19)
 
 - **Critical fix**: Resolved segmentation fault during installation by simplifying config.json structure
@@ -292,4 +299,4 @@ This project is released under **GPLv3** license. See LICENSE file for details.
 
 ---
 
-© Copyright 2024-2026 Nsfr750 - All rights reserved.
+© Copyright 2024-2027 Nsfr750 - All rights reserved.

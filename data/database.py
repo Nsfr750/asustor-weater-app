@@ -2,7 +2,7 @@
 Database module for Weather App
 SQLite database for storing daily weather statistics
 
-© Copyright 2024-2026 Nsfr750 - All rights reserved.
+© Copyright 2024-2027 Nsfr750 - All rights reserved.
 Licensed under GPLv3
 """
 

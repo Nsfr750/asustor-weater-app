@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# © Copyright 2024-2026 Nsfr750 - All rights reserved.
+# © Copyright 2024-2027 Nsfr750 - All rights reserved.
 
 # -*- coding: utf-8 -*-
 
@@ -14,10 +14,11 @@ import json
 import glob
 import re
 import csv
+from datetime import datetime
 
 __author__    = 'Nsfr750 <nsfr750@yandex.com>'
-__copyright__ = '© Copyright 2024-2026 Nsfr750 - All rights reserved.'
-__version__   = '1.2.1'
+__copyright__ = f'© Copyright 2024-{datetime.now().year} Nsfr750 - All rights reserved.'
+__version__   = '1.2.2'
 __abs_path__  = os.path.abspath(sys.argv[0])
 __program__   = os.path.basename(__abs_path__)
 

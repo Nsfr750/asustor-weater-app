@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.2] - 2027-01-01
+
+### Added - 2027-01-01
+
+- Dynamic copyright year in the footer (automatically shows the current year)
+- Flask context processor injecting the copyright string into all templates
+- Centralized copyright string in version.py (__copyright__)
+
+### Changed - 2027-01-01
+
+- Footer in index.html and stats.html now renders the copyright string from version.py
+- __copyright__ in version.py and apkg-tools.py computed dynamically with datetime.now().year
+- Copyright headers updated to 2024-2027
+
 ## [1.2.1] - 2026-08-19
 
 ### Fixed - 2026-08-19
@@ -87,4 +101,4 @@
 
 ---
 
-© Copyright 2024-2026 Nsfr750 - All rights reserved.
+© Copyright 2024-2027 Nsfr750 - All rights reserved.

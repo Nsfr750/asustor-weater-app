@@ -8,7 +8,7 @@ Project Structure:
 - data/: Application files (this file, templates/, static/, database.py)
 - After APK install on NAS: /usr/local/AppCentral/weather-app/
 
-© Copyright 2024-2026 Nsfr750 - All rights reserved.
+© Copyright 2024-2027 Nsfr750 - All rights reserved.
 Licensed under GPLv3
 """
 
@@ -17,6 +17,7 @@ import requests
 from datetime import datetime, date
 from flask import Flask, render_template, jsonify, request, session
 from database import db
+from version import __copyright__
 from lang.language_manager import get_language_manager, get_weather_description, translate
 
 app = Flask(__name__)
@@ -156,6 +157,12 @@ def set_current_language(lang):
 def get_localized_description(weather_code):
     """Get weather description in current language based on WMO weather code."""
     return get_weather_description(weather_code, get_current_language())
+
+
+@app.context_processor
+def inject_copyright():
+    """Inject the copyright string (with current year) into all templates."""
+    return {"copyright": __copyright__}
 
 
 @app.route("/")

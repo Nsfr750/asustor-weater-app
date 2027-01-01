@@ -5,6 +5,20 @@ All significant changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/lang/it/spec/v2.0.0.html).
 
+## [1.2.2] - 2027-01-01
+
+### Added
+
+- Dynamic copyright year in the footer (automatically shows the current year)
+- Flask context processor that injects the copyright string into all templates
+- Centralized copyright string in `version.py` (`__copyright__`)
+
+### Changed
+
+- Footer in `index.html` and `stats.html` now renders `{{ copyright }}` from `version.py`
+- `__copyright__` in `version.py` and `apkg-tools.py` computed dynamically with `datetime.now().year`
+- Copyright headers updated to 2024-2027
+
 ## [1.2.1] - 2026-08-19
 
 ### Fixed
@@ -93,4 +107,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/lang/it/spe
 
 ---
 
-© Copyright 2024-2026 Nsfr750 - All rights reserved.
+© Copyright 2024-2027 Nsfr750 - All rights reserved.
