@@ -89,6 +89,7 @@ The app attempts to create desktop icons for ADM integration, but due to ADM sys
 **Note**: The icon integration with ADM desktop is limited by the ASUSTOR system architecture. The app works perfectly via web browser at `http://your-nas-ip:8000`.
 
 **Alternative access methods**:
+
 1. **Direct URL**: Always access via `http://your-nas-ip:8000`
 2. **Browser bookmark**: Add the app URL to your browser bookmarks
 3. **NAS Dashboard**: Some NAS models allow adding custom shortcuts to the dashboard

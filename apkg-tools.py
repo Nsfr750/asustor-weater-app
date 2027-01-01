@@ -167,15 +167,20 @@ class Apkg:
 
 	# return True for files we want to exclude
 	def __filter_files(self, file: tarfile.TarInfo) -> tarfile.TarInfo:
-		"""Filter out CONTROL folder from data archive.
-		
+		"""Filter out CONTROL folder and development files from data archive.
+
 		Args:
 			file: TarInfo object for file being archived
-			
+
 		Returns:
 			None if file should be excluded, otherwise file object
 		"""
-		if 'CONTROL' in file.name:
+		exclude_dirs = ('CONTROL', '.git', '.github', '__pycache__')
+		if any(part in file.name.split('/') for part in exclude_dirs):
+			return None
+		if os.path.basename(file.name) in ('.gitignore', '.gitattributes'):
+			return None
+		if file.name.endswith(('.apk', '.pyc')):
 			return None
 		return file
 
